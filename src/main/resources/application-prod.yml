@@ -1,0 +1,34 @@
+#spring:
+#  config:
+#    activate:
+#      on-profile: prod
+#
+#  redis:
+#    host: ${REDIS_HOST}
+#    port: ${REDIS_PORT:6379}
+#    timeout: 2000
+#
+#  kafka:
+#    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS}
+#    consumer:
+#      group-id: realtime-backend
+#      auto-offset-reset: latest
+#      enable-auto-commit: false
+#      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+#      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+#    producer:
+#      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+#      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+#
+#management:
+#  endpoints:
+#    web:
+#      exposure:
+#        include: health,info
+#
+#logging:
+#  level:
+#    root: INFO
+#    org.springframework.web.socket: INFO
+#    org.springframework.kafka: WARN
+#    org.springframework.data.redis: WARN

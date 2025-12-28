@@ -1,4 +1,14 @@
 package com.spring.boot.realtimebackend.commands;
 
-public class efe {
+import jakarta.validation.constraints.NotBlank;
+import lombok.Data;
+
+@Data
+public class JoinRoomCommand {
+
+    @NotBlank
+    private String playerId;
+
+    @NotBlank
+    private String displayName;
 }

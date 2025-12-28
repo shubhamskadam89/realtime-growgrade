@@ -1,10 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <title>WS Test</title>
 </head>
 <body>
-$END$
+<h3>WebSocket Test</h3>
+
+<script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+
+<script>
+    let socket = new SockJS("http://localhost:8083/ws");
+    let stompClient = Stomp.over(socket);
+
+    stompClient.connect({}, () => {
+        console.log("CONNECTED");
+
+        stompClient.subscribe("/topic/rooms/room123/events", (msg) => {
+            console.log("EVENT:", JSON.parse(msg.body));
+        });
+
+        stompClient.send("/app/rooms/room123/join", {}, {});
+    });
+</script>
 </body>
 </html>

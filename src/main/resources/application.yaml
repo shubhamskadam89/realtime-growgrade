@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: realtime-backend
+
+  profiles:
+    active: dev
+
+server:
+  port: 8083
+
+logging:
+  level:
+    root: INFO
+    com.spring.boot.realtimebackend: DEBUG
