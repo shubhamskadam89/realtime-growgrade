@@ -1,0 +1,4 @@
+package com.spring.boot.realtimebackend.entities.enums;
+
+public enum RoomStatus {
+}
